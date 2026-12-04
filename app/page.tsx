@@ -1,69 +1,177 @@
+"use client";
 import Image from "next/image";
+import {useState } from "react";
+
 
 export default function Home() {
+  const [openAboutMe, setOpenAboutMe] = useState(false);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+   <section id="projects" className="flex w-full flex-col items-center px-4 pt-24 pb-20 sm:px-8">
+  {/* Main Section Header */}
+  <div className="mb-12 text-center">
+    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+      Portfolio
+    </p>
+    <h1 className="mt-1 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+      Projects
+    </h1>
+    <p className="mt-2 max-w-md text-sm text-gray-400">
+      A mix of personal builds, experiments, and AI-assisted web apps.
+    </p>
+  </div>
+
+  <div className="w-full max-w-3xl space-y-12">
+    {/* Self Projects */}
+    <div>
+      <div className="mb-5 flex items-center gap-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-blue-400" />
+        <h2 className="text-xl font-bold tracking-wide text-gray-100">
+          Self Projects
+        </h2>
+        <div className="h-px flex-1 bg-gray-800" />
+      </div>
+
+      <ul className="space-y-4">
+        <li className="rounded-xl border border-blue-500/30 bg-gray-800/90 p-5 shadow-md transition duration-200 hover:-translate-y-0.5 hover:border-blue-400/60 hover:shadow-lg">
+          <h3 className="text-xl font-semibold text-white">NewsBy10Tacles</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
+            A news website with subscriptions, categories, and subscription expiration.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://fullstackprojects-bay.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-blue-400 transition hover:text-blue-300 hover:underline"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            Start reading news <span aria-hidden="true">→</span>
           </a>
+        </li>
+
+        <li className="rounded-xl border border-rose-500/30 bg-gray-800/90 p-5 shadow-md transition duration-200 hover:-translate-y-0.5 hover:border-rose-400/60 hover:shadow-lg">
+          <h3 className="text-xl font-semibold text-white">Baby Prediction Poll</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
+            A website built for my brother used for predicting baby features from both parents, guessing a date from a range, and playing baby shower games with a hidden admin panel.
+          </p>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://personal-projects-u6zd.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-rose-400 transition hover:text-rose-300 hover:underline"
           >
-            Documentation
+            Check it out <span aria-hidden="true">→</span>
           </a>
-        </div>
-      </main>
+        </li>
+
+        <li className="rounded-xl border border-emerald-500/30 bg-gray-800/90 p-5 shadow-md transition duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:shadow-lg">
+          <h3 className="text-xl font-semibold text-white">ATM Simulation</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
+            An ATM simulation for a single user originally built with plain HTML, CSS, and JavaScript, and later refined with Tailwind CSS.
+          </p>
+          <a
+            href="https://atm-simulation-neon.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-emerald-400 transition hover:text-emerald-300 hover:underline"
+          >
+            Check it out <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
     </div>
+
+    {/* AI Projects */}
+    <div>
+      <div className="mb-5 flex items-center gap-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-purple-400" />
+        <h2 className="text-xl font-bold tracking-wide text-gray-100">
+          AI Projects
+        </h2>
+        <div className="h-px flex-1 bg-gray-800" />
+      </div>
+
+      <ul className="space-y-4">
+        <li className="rounded-xl border border-yellow-500/30 bg-gray-800/90 p-5 shadow-md transition duration-200 hover:-translate-y-0.5 hover:border-yellow-400/60 hover:shadow-lg">
+          <h3 className="text-xl font-semibold text-white">Paws Connect</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
+            A website built for an animal shelter to connect potential adopters and donors.
+          </p>
+          <a
+            href="https://pawsconnect-silk.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-yellow-400 transition hover:text-yellow-300 hover:underline"
+          >
+            Check it out <span aria-hidden="true">→</span>
+          </a>
+        </li>
+
+        <li className="rounded-xl border border-purple-500/30 bg-gray-800/90 p-5 shadow-md transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/60 hover:shadow-lg">
+          <h3 className="text-xl font-semibold text-white">Echo</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
+            A campus connect platform that brings institutional communication into one place—supporting institutions, class scheduling, classroom availability, announcements, campus news, multi-department facilities, and events.
+          </p>
+          <a
+            href="https://echo-psi-green.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-purple-500 transition hover:text-purple-300 hover:underline"
+          >
+            Check it out <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div className="flex w-full items-center justify-center gap-3 pt-12 sm:gap-6">
+  <div className="h-px flex-1 bg-gray-800" />
+  </div>
+  <div
+   className="mt-12 text-center">
+    <p className="mt-1 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">About Me</p>
+     <p className="mt-2 max-w-md text-sm text-gray-400">
+      A bit about the person behind the code.
+    </p>
+    </div>
+    <div className="mt-6 max-w-3xl text-center text-sm text-gray-300">
+      <p>
+        I'm a passionate web developer with a love for creating innovative and user-friendly web applications. I enjoy exploring new technologies and continuously improving my skills. When I'm not coding, I like to read about the latest trends in tech and contribute to open-source projects.
+      </p>
+     <ul>
+        <li className="mt-4">
+          <strong className="text-white">Email:</strong> <a href="mailto:udaypshetye@gmail.com" target="_blank" className="text-blue-400 hover:underline">
+            udaypshetye@gmail.com
+          </a>
+        </li>
+        <li className="mt-2">
+          <strong className="text-white">LinkedIn:</strong> <a href="https://www.linkedin.com/in/uday-shetye-659095221/" target="_blank" className="text-blue-400 hover:underline">
+            linkedin.com/in/udaypshetye
+          </a>
+        </li>
+        <li className="mt-2">
+          <strong className="text-white">GitHub:</strong> <a href="https://github.com/WindBrew" target="_blank" className="text-blue-400 hover:underline">
+            github.com/WindBrew
+          </a>
+          </li>
+      <li className="mt-2">
+          <strong className="text-white">Phone:</strong> <a href="tel:+91 9987649678" className="text-blue-400 hover:underline">
+            +91 9987649678
+          </a>
+        </li>
+        <li className="mt-2">
+          <strong className="text-white">Location:</strong> <span className="text-gray-300">
+            Mumbai, India
+          </span>
+        </li>
+        <li className="mt-2">
+          <strong className="text-white">Skills:</strong> <span className="text-gray-300">
+            JavaScript, React, Node.js, Python, HTML, CSS, Tailwind CSS, Next.js, Git, SQL, MongoDB,PostgreSQL, Express.js, RESTful APIs.
+          </span>
+        </li>
+      </ul>
+     
+
+      </div>
+</section>
   );
 }
